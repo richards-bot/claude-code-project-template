@@ -5,13 +5,13 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 echo "== agent instruction audit =="
-if [ "$(cat CLAUDE.md)" != "@AGENTS.md" ]; then
-  echo "Audit failed: CLAUDE.md must contain only @AGENTS.md"
+if ! cmp -s CLAUDE.md <(printf '@AGENTS.md\n'); then
+  echo "Audit failed: CLAUDE.md must contain exactly @AGENTS.md followed by one newline."
   exit 1
 fi
 
-if [ "$(cat openspec/CLAUDE.md)" != "@AGENTS.md" ]; then
-  echo "Audit failed: openspec/CLAUDE.md must contain only @AGENTS.md"
+if ! cmp -s openspec/CLAUDE.md <(printf '@AGENTS.md\n'); then
+  echo "Audit failed: openspec/CLAUDE.md must contain exactly @AGENTS.md followed by one newline."
   exit 1
 fi
 
