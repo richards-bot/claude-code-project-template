@@ -38,6 +38,12 @@ if [ "$sync_guard_count" -lt 2 ]; then
   exit 1
 fi
 
+status_guard_count="$(grep -Fc '\"status\"[[:space:]]*:[[:space:]]*\"in_progress\"' .claude/hooks.json)"
+if [ "$status_guard_count" -lt 2 ]; then
+  echo "Audit failed: Beads status reminders must accept formatted JSON output."
+  exit 1
+fi
+
 echo "OK: AGENTS.md is canonical and Claude guidance has no stale commands."
 
 echo
