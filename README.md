@@ -75,6 +75,8 @@ docs/
 plans/
   current/              # Active task briefs and execution plans
 openspec/
+  CLAUDE.md             # Claude bridge to scoped OpenSpec instructions
+  AGENTS.md             # Scoped OpenSpec instructions for coding agents
   project.md            # Project context (identity, stack, constraints)
   specs/                # Feature specifications
   changes/              # Change proposals for existing features

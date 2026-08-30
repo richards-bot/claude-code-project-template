@@ -6,7 +6,12 @@ cd "$ROOT"
 
 echo "== agent instruction audit =="
 if [ "$(cat CLAUDE.md)" != "@AGENTS.md" ]; then
-  echo "Audit failed: CLAUDE.md must contain only @AGENTS.md."
+  echo "Audit failed: CLAUDE.md must contain only @AGENTS.md"
+  exit 1
+fi
+
+if [ "$(cat openspec/CLAUDE.md)" != "@AGENTS.md" ]; then
+  echo "Audit failed: openspec/CLAUDE.md must contain only @AGENTS.md"
   exit 1
 fi
 

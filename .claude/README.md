@@ -27,6 +27,7 @@ Claude Code configuration for this project.
 ## What's Auto-Loaded
 
 - `CLAUDE.md` (project root) — imports the canonical `AGENTS.md`
+- `openspec/CLAUDE.md` — imports the scoped `openspec/AGENTS.md` on demand
 - `.claude/rules/*` — all rules loaded every interaction
 - `.claude/commands/*` — loaded only when invoked via `/command-name`
 - `.claude/hooks.json` — hooks run on matching tool calls
